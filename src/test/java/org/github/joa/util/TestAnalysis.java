@@ -944,6 +944,38 @@ public class TestAnalysis {
                 Analysis.INFO_JFR + " analysis incorrectly identified.");
     }
 
+    @Test
+    void testForceTimeHighResolutionDisabledWindows() {
+        String opts = "-XX:-ForceTimeHighResolution";
+        JvmContext context = new JvmContext(opts);
+        context.setOs(Os.WINDOWS);
+        JvmOptions jvmOptions = new JvmOptions(context);
+        jvmOptions.doAnalysis();
+        assertTrue(jvmOptions.hasAnalysis(Analysis.INFO_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_DISABLED.getKey()),
+                Analysis.INFO_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_DISABLED + " analysis not identified.");
+    }
+
+    @Test
+    void testForceTimeHighResolutionEnabledWindows() {
+        String opts = "-XX:+ForceTimeHighResolution";
+        JvmContext context = new JvmContext(opts);
+        context.setOs(Os.WINDOWS);
+        JvmOptions jvmOptions = new JvmOptions(context);
+        jvmOptions.doAnalysis();
+        assertTrue(jvmOptions.hasAnalysis(Analysis.ERROR_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_ENABLED.getKey()),
+                Analysis.ERROR_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_ENABLED + " analysis not identified.");
+    }
+
+    @Test
+    void testForceTimeHighResolutionWindowsNot() {
+        String opts = "-XX:+ForceTimeHighResolution";
+        JvmContext context = new JvmContext(opts);
+        JvmOptions jvmOptions = new JvmOptions(context);
+        jvmOptions.doAnalysis();
+        assertTrue(jvmOptions.hasAnalysis(Analysis.WARN_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_NOT.getKey()),
+                Analysis.WARN_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_NOT + " analysis not identified.");
+    }
+
     /**
      * Test if explicit not GC handled concurrently.
      */

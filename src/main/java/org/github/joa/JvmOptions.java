@@ -740,6 +740,19 @@ public class JvmOptions {
     private String flightRecorderOptions;
 
     /**
+     * The option intended to enable/disable Windows using a high resolution timer mode. It has the opposite affect due
+     * to the following bug: https://bugs.openjdk.org/browse/JDK-6435126. The broken behavior has existed for so long
+     * that it has been decided it's too risky to fix.
+     * 
+     * For example:
+     * 
+     * <pre>
+     * -XX:+ForceTimeHighResolution
+     * </pre>
+     */
+    private String forceTimeHighResolution;
+
+    /**
      * The number of G1 concurrent refinement threads. For example:
      * 
      * <pre>
@@ -2414,6 +2427,7 @@ public class JvmOptions {
      * @return the option if it exists, null otherwise.
      */
     private String tier3CompileThreshold;
+
     /**
      * The option for setting the number of method executions before a method is compiled with the C2 (server) compiler.
      * 
@@ -2426,7 +2440,6 @@ public class JvmOptions {
      * @return the option if it exists, null otherwise.
      */
     private String tier4CompileThreshold;
-
     /**
      * Option to enable/disable tiered compilation. Introduced in JDK7 and enabled by default in JDK8+
      * 
@@ -3459,6 +3472,9 @@ public class JvmOptions {
                 } else if (option.matches("^-XX:FlightRecorderOptions=.+$")) {
                     flightRecorderOptions = option;
                     key = "FlightRecorderOptions";
+                } else if (option.matches("^-XX:[\\-+]ForceTimeHighResolution$")) {
+                    forceTimeHighResolution = option;
+                    key = "ForceTimeHighResolution";
                 } else if (option.matches("^-XX:G1ConcRefinementThreads=\\d{1,}$")) {
                     g1ConcRefinementThreads = option;
                     key = "G1ConcRefinementThreads";
@@ -5095,6 +5111,18 @@ public class JvmOptions {
             if (JdkUtil.isOptionDisabled(disableExplicitGc)) {
                 addAnalysis(Analysis.INFO_DISABLE_EXPLICIT_GC_DISABLED);
             }
+            // ForceTimeHighResolution
+            if (forceTimeHighResolution != null) {
+                if (jvmContext.getOs() == Os.WINDOWS) {
+                    if (JdkUtil.isOptionEnabled(forceTimeHighResolution)) {
+                        addAnalysis(Analysis.ERROR_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_ENABLED);
+                    } else {
+                        addAnalysis(Analysis.INFO_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_DISABLED);
+                    }
+                } else {
+                    addAnalysis(Analysis.WARN_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_NOT);
+                }
+            }
         }
     }
 
@@ -5592,6 +5620,10 @@ public class JvmOptions {
 
     public String getFlightRecorderOptions() {
         return flightRecorderOptions;
+    }
+
+    public String getForceTimeHighResolution() {
+        return forceTimeHighResolution;
     }
 
     public String getG1ConcRefinementThreads() {

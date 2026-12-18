@@ -447,6 +447,16 @@ public class TestJvmOptions {
     }
 
     @Test
+    void testForceTimeHighResolution() {
+        String opts = "-Xms1g -XX:+ForceTimeHighResolution -Xmx1g";
+        JvmContext context = new JvmContext(opts);
+        JvmOptions jvmOptions = new JvmOptions(context);
+        assertEquals("-XX:+ForceTimeHighResolution", jvmOptions.getForceTimeHighResolution(),
+                "ForceTimeHighResolution not correct.");
+        assertEquals(0, jvmOptions.getUndefined().size(), "Undefined options not correct.");
+    }
+
+    @Test
     void testG1ConcRefinementThreads() {
         String opts = "-Xmx1500m -Xms1000m -XX:G1ConcRefinementThreads=4";
         JvmContext context = new JvmContext(opts);

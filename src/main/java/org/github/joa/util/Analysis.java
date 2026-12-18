@@ -40,6 +40,11 @@ public enum Analysis {
     ERROR_EXPLICIT_GC_DISABLED_CONCURRENT("error.explicit.gc.disabled.concurrent"),
 
     /**
+     * Property key for -XX:+ForceTimeHighResolution on Windows.
+     */
+    ERROR_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_ENABLED("error.force.time.high.resolution.windows.enabled"),
+
+    /**
      * Property key for PAR_NEW collector disabled, resulting in the SERIAL collector being used in combination with the
      * CMS collector.
      */
@@ -264,6 +269,11 @@ public enum Analysis {
      * Property key for fast unordered timestamps enabled by JVM ergonomics.
      */
     INFO_FAST_UNORDERED_TIMESTAMPS("info.fast.unordered.timestamps"),
+
+    /**
+     * Property key for -XX:-ForceTimeHighResolution on Windows.
+     */
+    INFO_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_DISABLED("info.force.time.high.resolution.windows.disabled"),
 
     /**
      * Property key for summarized remembered set processing output.
@@ -883,6 +893,11 @@ public enum Analysis {
      * <code>-XX:+UnlockExperimentalVMOptions -XX:+UseFastUnorderedTimeStamps</code>.
      */
     WARN_FAST_UNORDERED_TIMESTAMPS("warn.fast.unordered.timestamps"),
+
+    /**
+     * Property key for -XX:(+|-)ForceTimeHighResolution on non-Windows or unknown OS.
+     */
+    WARN_FORCE_TIME_HIGH_RESOLUTION_WINDOWS_NOT("warn.force.time.high.resolution.windows.not"),
 
     /**
      * Property key for the occupancy threshold for a region to be considered as a candidate region for a G1_CLEANUP
